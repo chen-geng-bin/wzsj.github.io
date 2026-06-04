@@ -1,44 +1,35 @@
-// src/stores/user.js
 import { defineStore } from 'pinia'
+import type { User } from '@/types'
 
 export const useUserStore = defineStore('user', {
   state: () => ({
     token: localStorage.getItem('token') || '',
-    userInfo: JSON.parse(localStorage.getItem('userInfo') || '{}')
+    userInfo: JSON.parse(localStorage.getItem('userInfo') || '{}') as User
   }),
 
   getters: {
     isLoggedIn: (state) => !!state.token,
-    userAvatar: (state) => state.userInfo.avatar || '',
-    userNickname: (state) => state.userInfo.nickname || ''
+    userId: (state) => state.userInfo?.id || 0,
+    userNickname: (state) => state.userInfo?.nickname || state.userInfo?.username || '用户',
+    userAvatar: (state) => state.userInfo?.avatar || ''
   },
 
   actions: {
-    setUserInfo(info) {
+    setUserInfo(info: User) {
       this.userInfo = info
       localStorage.setItem('userInfo', JSON.stringify(info))
     },
 
-    setToken(token) {
+    setToken(token: string) {
       this.token = token
       localStorage.setItem('token', token)
     },
 
     clearUser() {
       this.token = ''
-      this.userInfo = {}
+      this.userInfo = {} as User
       localStorage.removeItem('token')
       localStorage.removeItem('userInfo')
-    },
-
-    updateAvatar(avatarUrl) {
-      this.userInfo.avatar = avatarUrl
-      localStorage.setItem('userInfo', JSON.stringify(this.userInfo))
-    },
-
-    updateNickname(nickname) {
-      this.userInfo.nickname = nickname
-      localStorage.setItem('userInfo', JSON.stringify(this.userInfo))
     }
   }
 })

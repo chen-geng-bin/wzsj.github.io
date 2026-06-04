@@ -1,0 +1,59 @@
+:root {
+  --el-color-primary: #2563eb;
+  --el-color-primary-light-3: #dbeafe;
+  --el-color-primary-light-5: #e0f2fe;
+  --el-color-primary-light-7: #f0f9ff;
+}
+
+.el-button--primary {
+  background-color: #2563eb;
+  border-color: #2563eb;
+}
+
+.el-button--primary:hover {
+  background-color: #1d4ed8;
+  border-color: #1d4ed8;
+}
+
+.el-table th {
+  background-color: #f8fafc;
+}
+
+.el-table tr:hover > td {
+  background-color: #e0f2fe;
+}
+
+.el-table--striped .el-table__body tr.el-table__row--striped td {
+  background-color: #f8fafc;
+}
+
+.el-input__wrapper {
+  border-color: #e2e8f0;
+}
+
+.el-input__wrapper:focus-within {
+  box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.1);
+  border-color: #2563eb;
+}
+
+.el-select .el-input__wrapper {
+  border-color: #e2e8f0;
+}
+
+.el-select .el-input.is-focus .el-input__wrapper {
+  box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.1);
+  border-color: #2563eb;
+}
+
+.el-dialog__header {
+  background-color: #f0f9ff;
+  border-bottom: 1px solid #e0f2fe;
+}
+
+.el-tabs__item.is-active {
+  color: #2563eb;
+}
+
+.el-tabs__active-bar {
+  background-color: #2563eb;
+}
